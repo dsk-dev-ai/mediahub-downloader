@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MediaHub Downloader - free, fast, open-source media downloader. Save video as MP4 or audio as MP3." />
+  <title>MediaHub Downloader</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="/">
+      <img src="/favicon.svg" alt="" width="34" height="34" />
+      <span class="brand-name">MediaHub</span>
+      <span class="brand-tag">Downloader</span>
+    </a>
+    <div class="topbar-actions">
+      <div id="timerPill" class="timer-pill hidden" title="Session self-destruct timer">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 11h-4v-2h2V6h2Z"/></svg>
+        <span id="timerText">--:--</span>
+        <button id="extendBtn" class="mini-btn hidden" type="button">+2m</button>
+      </div>
+      <button id="themeBtn" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <h1>Download <span class="grad">any</span> media, your way.</h1>
+      <p class="hero-sub">Paste a link, pick MP4 video or MP3 audio, choose a folder, and go. 1000+ sites supported.</p>
+    </section>
+
+    <section class="panel panel-input">
+      <div class="field">
+        <label for="urlInput">Media URL</label>
+        <div class="url-row">
+          <input id="urlInput" type="url" inputmode="url" autocomplete="off"
+                 placeholder="https://youtube.com/watch?v=..." spellcheck="false" />
+          <button id="pasteBtn" class="ghost-btn" type="button" title="Paste from clipboard">Paste</button>
+          <button id="analyzeBtn" class="primary-btn" type="button">Analyze</button>
+        </div>
+      </div>
+
+      <div id="analyzeMsg" class="inline-msg hidden"></div>
+
+      <div id="metaCard" class="meta-card hidden">
+        <img id="metaThumb" class="meta-thumb" alt="" />
+        <div class="meta-body">
+          <h3 id="metaTitle" class="meta-title">—</h3>
+          <p class="meta-line"><span id="metaUploader">—</span> · <span id="metaDuration">—</span> · <span id="metaViews">—</span></p>
+        </div>
+      </div>
+
+      <div class="options">
+        <div class="field">
+          <label>Output format</label>
+          <div class="segmented" id="typeToggle" role="tablist">
+            <button class="seg active" data-type="mp4" role="tab" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm4 4v6l6-3Z"/></svg>
+              MP4 Video
+            </button>
+            <button class="seg" data-type="mp3" role="tab" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M9 18a3 3 0 1 1-2-2.83V7l9-2v8.17A3 3 0 1 1 14 16V8L9 9.1Z"/></svg>
+              MP3 Audio
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="qualitySelect">Quality</label>
+          <select id="qualitySelect" class="select"></select>
+        </div>
+
+        <div class="field">
+          <label for="folderInput">Save to folder</label>
+          <div class="url-row">
+            <input id="folderInput" type="text" spellcheck="false" placeholder="~/Downloads/MediaHub" />
+            <button id="browseBtn" class="ghost-btn" type="button">Browse</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="downloadBtn" class="primary-btn big" type="button">Download</button>
+        <span id="ffmpegBadge" class="badge" title="FFmpeg status">ffmpeg: checking…</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div class="tabs" id="filterTabs">
+          <button class="tab active" data-filter="active" type="button">Active</button>
+          <button class="tab" data-filter="completed" type="button">Completed</button>
+          <button class="tab" data-filter="all" type="button">All</button>
+        </div>
+        <button id="clearDoneBtn" class="ghost-btn small" type="button">Clear completed</button>
+      </div>
+      <div id="jobsList" class="jobs"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">History</h2>
+        <div class="row-gap">
+          <button id="historyStatsBtn" class="ghost-btn small" type="button">Stats</button>
+          <button id="historyClearBtn" class="ghost-btn small danger" type="button">Clear</button>
+        </div>
+      </div>
+      <div id="historyList" class="history"></div>
+    </section>
+  </main>
+
+  <div id="folderModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Choose folder</h3>
+        <button id="folderClose" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="folder-path"><button id="folderUp" class="ghost-btn small" type="button">↑ Up</button><code id="folderCurrent">/</code></div>
+      <div id="folderList" class="folder-list"></div>
+      <div class="modal-foot">
+        <button id="folderSelect" class="primary-btn" type="button">Use this folder</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+
+  <footer class="footer">
+    <span>MediaHub Downloader</span> · <span id="versionLabel">v3.0.0</span> ·
+    <a href="https://github.com/dsk-dev-ai/mediahub-downloader" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

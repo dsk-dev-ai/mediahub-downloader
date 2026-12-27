@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  mediahub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mediahub-downloader
+    ports:
+      - "8000:8000"
+    environment:
+      - HOME=/home/mediahub
+      - MEDIAHUB_SELF_DESTRUCT_SECONDS=0
+      - MEDIAHUB_SELF_DESTRUCT_EXTENDABLE=false
+    volumes:
+      - downloads:/home/mediahub/Downloads/MediaHub
+      - config:/home/mediahub/.mediahub
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  downloads:
+  config:

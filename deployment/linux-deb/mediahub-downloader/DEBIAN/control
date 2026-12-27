@@ -1,8 +1,21 @@
 Package: mediahub-downloader
-Version: 1.0.0
+Version: 2.0.0
+Architecture: amd64
+Maintainer: Darshan Kachare <dsk@example.com>
+Installed-Size: 25000
+Depends: python3 (>= 3.9), python3-pyqt6, ffmpeg, yt-dlp
 Section: utils
 Priority: optional
-Architecture: amd64
-Maintainer: MediaHub Team <support@example.com>
-Description: MediaHub desktop downloader GUI
- Depends: ffmpeg
+Homepage: https://github.com/dsk-dev-ai/mediahub-downloader
+Description: Free, fast, open-source media downloader
+ Download videos, audio, and playlists from YouTube, Twitter/X,
+ Instagram, Facebook, TikTok, and 1000+ other websites.
+ .
+ Features:
+   * Download videos in 4K/8K resolution
+   * Extract audio as MP3, M4A, FLAC, or OPUS
+   * Playlist, channel, and batch URL support
+   * Built-in media player and converter
+   * Dark mode & customizable themes
+   * Portable, no account required
+   * 100% free and open-source

@@ -1,0 +1,22 @@
+{
+  "name": "mediahub-downloader",
+  "version": "3.0.0",
+  "description": "MediaHub Downloader CLI - download MP4 video or MP3 audio from 1000+ sites via the MediaHub API",
+  "keywords": ["youtube", "download", "mp3", "mp4", "video", "yt-dlp", "mediahub", "cli"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dsk-dev-ai/mediahub-downloader.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "type": "commonjs",
+  "bin": {
+    "mediahub": "bin/mediahub.js"
+  },
+  "exports": {
+    ".": "./bin/mediahub.js"
+  },
+  "files": ["bin"]
+}

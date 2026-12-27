@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="ig1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6C5CE7"/>
+      <stop offset="100%" stop-color="#a29bfe"/>
+    </linearGradient>
+    <linearGradient id="ig2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00CEC9"/>
+      <stop offset="100%" stop-color="#55efc4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square background -->
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="#1a1a2e"/>
+
+  <!-- Play triangle -->
+  <polygon points="12,8 12,24 23,16" fill="url(#ig1)"/>
+
+  <!-- Download arrow -->
+  <line x1="16" y1="26" x2="16" y2="30" stroke="url(#ig2)" stroke-width="1.8" stroke-linecap="round"/>
+  <polyline points="13,27.5 16,30 19,27.5" fill="none" stroke="url(#ig2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Sound wave left -->
+  <rect x="6" y="13" width="1.5" height="6" rx="0.75" fill="url(#ig1)" opacity="0.7"/>
+  <rect x="8.5" y="15" width="1.5" height="2" rx="0.75" fill="url(#ig1)" opacity="0.4"/>
+
+  <!-- Sound wave right -->
+  <rect x="22" y="13" width="1.5" height="6" rx="0.75" fill="url(#ig2)" opacity="0.7"/>
+  <rect x="24.5" y="15" width="1.5" height="2" rx="0.75" fill="url(#ig2)" opacity="0.4"/>
+</svg>

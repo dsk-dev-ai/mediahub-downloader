@@ -1,0 +1,77 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller
+          pip install -r requirements.txt
+      - name: Build binary
+        run: pyinstaller --noconfirm --onefile --name "mediahub-downloader" --add-data "assets/ffmpeg:assets/ffmpeg" --hidden-import "PyQt6.sip" --collect-data "mediahub" --add-data "mediahub/ui/assets:mediahub/ui/assets" main.py
+      - name: Build .deb
+        run: |
+          mkdir -p package/DEBIAN package/usr/local/bin package/usr/share/applications package/usr/share/icons/hicolor/256x256/apps
+          cp dist/mediahub-downloader package/usr/local/bin/mediahub-downloader
+          cat > package/DEBIAN/control << 'EOF'
+          Package: mediahub-downloader
+          Version: ${GITHUB_REF_NAME#v}
+          Section: utils
+          Priority: optional
+          Architecture: amd64
+          Maintainer: Darshan Kachare
+          Depends: python3 (>= 3.9), ffmpeg
+          Description: Free, fast, open-source media downloader
+           MediaHub Downloader lets you download videos and audio from
+           YouTube, TikTok, Instagram, Facebook, Twitter, and hundreds
+           of other websites. Completely free and open source.
+          EOF
+          cat > package/usr/share/applications/mediahub-downloader.desktop << 'EOF'
+          [Desktop Entry]
+          Name=MediaHub Downloader
+          Comment=Free, fast, open-source media downloader
+          Exec=mediahub-downloader
+          Icon=mediahub-downloader
+          Terminal=false
+          Type=Application
+          Categories=AudioVideo;Network;
+          EOF
+          dpkg-deb --build package
+          mv package.deb mediahub-downloader-${GITHUB_REF_NAME#v}.deb
+      - name: Upload release assets
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            dist/mediahub-downloader
+            mediahub-downloader-*.deb
+          generate_release_notes: true
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller
+          pip install -r requirements.txt
+      - name: Build executable
+        run: pyinstaller --noconfirm --onefile --windowed --name "MediaHub Downloader" --add-data "assets/ffmpeg;assets/ffmpeg" --hidden-import "PyQt6.sip" --collect-data "mediahub" --icon "assets/branding/icon.ico" main.py
+      - name: Upload release asset
+        uses: softprops/action-gh-release@v1
+        with:
+          files: dist/MediaHub Downloader.exe

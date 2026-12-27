@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <defs>
+    <linearGradient id="sbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f0f23"/>
+      <stop offset="50%" stop-color="#1a1a2e"/>
+      <stop offset="100%" stop-color="#16213e"/>
+    </linearGradient>
+    <linearGradient id="sp1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6C5CE7"/>
+      <stop offset="100%" stop-color="#a29bfe"/>
+    </linearGradient>
+    <linearGradient id="sp2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00CEC9"/>
+      <stop offset="100%" stop-color="#55efc4"/>
+    </linearGradient>
+    <linearGradient id="spline" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6C5CE7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#6C5CE7" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#6C5CE7" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="sglow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="sshadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#6C5CE7" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="400" fill="url(#sbg)"/>
+
+  <!-- Subtle grid pattern -->
+  <g opacity="0.03">
+    <line x1="0" y1="50" x2="600" y2="50" stroke="#6C5CE7" stroke-width="0.5"/>
+    <line x1="0" y1="100" x2="600" y2="100" stroke="#6C5CE7" stroke-width="0.5"/>
+    <line x1="0" y1="150" x2="600" y2="150" stroke="#6C5CE7" stroke-width="0.5"/>
+    <line x1="0" y1="200" x2="600" y2="200" stroke="#6C5CE7" stroke-width="0.5"/>
+    <line x1="0" y1="250" x2="600" y2="250" stroke="#6C5CE7" stroke-width="0.5"/>
+    <line x1="0" y1="300" x2="600" y2="300" stroke="#6C5CE7" stroke-width="0.5"/>
+    <line x1="0" y1="350" x2="600" y2="350" stroke="#6C5CE7" stroke-width="0.5"/>
+    <line x1="50" y1="0" x2="50" y2="400" stroke="#6C5CE7" stroke-width="0.5"/>
+    <line x1="150" y1="0" x2="150" y2="400" stroke="#6C5CE7" stroke-width="0.5"/>
+    <line x1="250" y1="0" x2="250" y2="400" stroke="#6C5CE7" stroke-width="0.5"/>
+    <line x1="350" y1="0" x2="350" y2="400" stroke="#6C5CE7" stroke-width="0.5"/>
+    <line x1="450" y1="0" x2="450" y2="400" stroke="#6C5CE7" stroke-width="0.5"/>
+    <line x1="550" y1="0" x2="550" y2="400" stroke="#6C5CE7" stroke-width="0.5"/>
+  </g>
+
+  <!-- Decorative gradient line -->
+  <line x1="50" y1="340" x2="550" y2="340" stroke="url(#spline)" stroke-width="1"/>
+
+  <!-- Logo: outer circle -->
+  <circle cx="190" cy="175" r="65" fill="none" stroke="url(#sp1)" stroke-width="2" opacity="0.2"/>
+
+  <!-- Logo: play button -->
+  <polygon points="170,145 170,205 215,175" fill="url(#sp1)" filter="url(#sshadow)"/>
+
+  <!-- Logo: download arrow -->
+  <line x1="190" y1="218" x2="190" y2="240" stroke="url(#sp2)" stroke-width="3.5" stroke-linecap="round"/>
+  <polyline points="180,232 190,240 200,232" fill="none" stroke="url(#sp2)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Logo: sound waves -->
+  <g transform="translate(145, 175)" opacity="0.5">
+    <rect x="-1.5" y="-16" width="3" height="32" rx="1.5" fill="url(#sp1)"/>
+    <rect x="6" y="-11" width="3" height="22" rx="1.5" fill="url(#sp1)"/>
+  </g>
+  <g transform="translate(235, 175)" opacity="0.5">
+    <rect x="-1.5" y="-16" width="3" height="32" rx="1.5" fill="url(#sp2)"/>
+    <rect x="6" y="-11" width="3" height="22" rx="1.5" fill="url(#sp2)"/>
+  </g>
+
+  <!-- App name -->
+  <text x="310" y="155" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="36" font-weight="bold" fill="#ffffff" letter-spacing="1">
+    MediaHub
+  </text>
+  <text x="310" y="188" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="url(#sp2)" letter-spacing="4">
+    DOWNLOADER
+  </text>
+
+  <!-- Tagline -->
+  <text x="310" y="220" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#8888aa" letter-spacing="3" opacity="0.8">
+    FREE · FAST · OPEN SOURCE
+  </text>
+
+  <!-- Loading indicator -->
+  <g transform="translate(300, 300)">
+    <rect x="-80" y="-2" width="160" height="4" rx="2" fill="#2a2a4a"/>
+    <rect x="-80" y="-2" width="80" height="4" rx="2" fill="url(#sp1)" filter="url(#sglow)">
+      <animate attributeName="width" values="40;120;40" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="x" values="-40;-60;-40" dur="2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Version -->
+  <text x="300" y="340" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#555577" text-anchor="middle" letter-spacing="1">
+    v1.0.0
+  </text>
+
+  <!-- Animated dots -->
+  <circle cx="50" cy="50" r="1.5" fill="#6C5CE7" opacity="0.3">
+    <animate attributeName="opacity" values="0.3;0.6;0.3" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="550" cy="60" r="1.5" fill="#00CEC9" opacity="0.3">
+    <animate attributeName="opacity" values="0.3;0.6;0.3" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="40" cy="350" r="1.5" fill="#00CEC9" opacity="0.3">
+    <animate attributeName="opacity" values="0.3;0.6;0.3" dur="3.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="560" cy="340" r="1.5" fill="#6C5CE7" opacity="0.3">
+    <animate attributeName="opacity" values="0.3;0.6;0.3" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+</svg>

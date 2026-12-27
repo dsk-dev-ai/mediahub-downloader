@@ -1,0 +1,17 @@
+services:
+  mediahub:
+    type: web
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m mediahub serve --host 0.0.0.0 --port $PORT --self-destruct 120 --extendable
+    envVars:
+      - key: MEDIAHUB_SELF_DESTRUCT_SECONDS
+        value: 120
+      - key: MEDIAHUB_SELF_DESTRUCT_EXTENDABLE
+        value: true
+      - key: MEDIAHUB_HOSTED
+        value: true
+      - key: MEDIAHUB_SERVE_FILES
+        value: true
+    healthCheckPath: /api/health
+    autoDeploy: true
